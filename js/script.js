@@ -6,7 +6,7 @@ const gameOverMessage = document.querySelector('.game-over-message');
 
 const JUMP_DURATION_MS = 500;
 const HIT_ZONE_LEFT_PX = 0;
-const HIT_ZONE_RIGHT_PX = 105;
+const HIT_ZONE_RIGHT_PX = 95;
 const SAFE_JUMP_HEIGHT_PX = 55;
 
 let score = 0;
@@ -24,6 +24,8 @@ const jump = () => {
 };
 
 const handleInput = () => {
+    unlockAudio();
+
     if (isGameOver) {
         window.location.reload();
         return;
@@ -47,6 +49,7 @@ const endGame = (coffeePosition, cloudsPosition, friendHeight) => {
     friend.style.bottom = `${friendHeight}px`;
     friend.classList.add('is-defeated');
     coffee.classList.add('is-spilled');
+    playRandomSound(['defeat-1', 'defeat-2']);
 
     gameOverMessage.hidden = false;
 };
@@ -58,6 +61,7 @@ const countJumpedCoffee = () => {
 
     score += 1;
     scoreValue.textContent = score;
+    playSound('drop');
 };
 
 const loop = setInterval(() => {

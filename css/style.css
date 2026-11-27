@@ -46,36 +46,48 @@ body {
 
 .friend {
     width: 90px;
-    height: 160px;
+    height: 172px;
     position: absolute;
     bottom: 0;
     left: 30px;
 }
 
-.friend-photo {
+.friend-head {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 90px;
+    left: 13px;
+    width: 64px;
     transform-origin: bottom center;
     animation: run-bob 400ms infinite ease-in-out;
 }
 
-.friend-legs {
+.friend-body {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 90px;
-    height: 44px;
+    height: 84px;
+}
+
+.leg,
+.arm {
+    transform-box: fill-box;
+    transform-origin: top center;
 }
 
 .leg {
-    transform-box: fill-box;
-    transform-origin: top center;
     animation: leg-swing 400ms infinite ease-in-out;
 }
 
 .leg-front {
+    animation-delay: -200ms;
+}
+
+.arm {
+    animation: arm-swing 400ms infinite ease-in-out;
+}
+
+.arm-left {
     animation-delay: -200ms;
 }
 
@@ -93,12 +105,20 @@ body {
     animation: jump 500ms ease-out;
 }
 
-.jump .friend-photo {
+.jump .friend-head,
+.jump .leg,
+.jump .arm {
     animation: none;
 }
 
-.jump .leg {
-    animation: none;
+.jump .arm-left,
+.is-defeated .arm-left {
+    transform: rotate(140deg);
+}
+
+.jump .arm-right,
+.is-defeated .arm-right {
+    transform: rotate(-140deg);
 }
 
 .jump .leg-back {
@@ -115,8 +135,9 @@ body {
     animation: defeat-fall 700ms ease-in forwards;
 }
 
-.is-defeated .friend-photo,
-.is-defeated .leg {
+.is-defeated .friend-head,
+.is-defeated .leg,
+.is-defeated .arm {
     animation: none;
 }
 
@@ -187,6 +208,17 @@ body {
 
     50% {
         transform: rotate(-30deg);
+    }
+}
+
+@keyframes arm-swing {
+    0%,
+    100% {
+        transform: rotate(-35deg);
+    }
+
+    50% {
+        transform: rotate(35deg);
     }
 }
 

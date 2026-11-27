@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/sound.js" defer></script>
     <script src="./js/script.js" defer></script>
     <title>Pulando Cafés</title>
 </head>
@@ -17,18 +18,42 @@
         <img src="images/clouds.svg" class="clouds" alt="">
         <img src="images/coffee.svg" class="coffee" alt="Copo de café">
         <div class="friend" role="img" aria-label="Amigo correndo">
-            <img src="images/dizzy-stars.svg" class="friend-stars" alt="">
-            <img src="images/friend-cutout.png" class="friend-photo" alt="">
-            <svg class="friend-legs" viewBox="0 0 90 44" aria-hidden="true">
+            <svg class="friend-body" viewBox="0 0 90 84" aria-hidden="true">
+                <rect x="40" y="0" width="10" height="12" fill="#e8c4a8" />
                 <g class="leg leg-back">
-                    <rect x="32" y="0" width="12" height="34" rx="5" fill="#1c1c1c" />
-                    <ellipse cx="41" cy="37" rx="10" ry="5" fill="#000" />
+                    <rect x="33" y="48" width="11" height="28" rx="5" fill="#1c1c1c" />
+                    <ellipse cx="40" cy="78" rx="9" ry="4.5" fill="#000" />
                 </g>
                 <g class="leg leg-front">
-                    <rect x="46" y="0" width="12" height="34" rx="5" fill="#2b2b2b" />
-                    <ellipse cx="55" cy="37" rx="10" ry="5" fill="#111" />
+                    <rect x="46" y="48" width="11" height="28" rx="5" fill="#2b2b2b" />
+                    <ellipse cx="53" cy="78" rx="9" ry="4.5" fill="#111" />
+                </g>
+                <rect x="28" y="8" width="34" height="46" rx="10" fill="#b3121f" />
+                <path d="M38 8 L52 8 L45 34 Z" fill="#fafafa" />
+                <path d="M38 8 L45 34 L34 20 Z" fill="#8c0e18" />
+                <path d="M52 8 L45 34 L56 20 Z" fill="#8c0e18" />
+                <circle cx="45" cy="40" r="1.6" fill="#5a0a10" />
+                <circle cx="45" cy="47" r="1.6" fill="#5a0a10" />
+                <path d="M45 12 L35 7 L35 17 Z" fill="#a3261c" />
+                <path d="M45 12 L55 7 L55 17 Z" fill="#a3261c" />
+                <rect x="42.5" y="9.5" width="5" height="5" rx="1.5" fill="#8a1f16" />
+                <g fill="#fff">
+                    <circle cx="38" cy="10" r="0.9" />
+                    <circle cx="39" cy="15" r="0.9" />
+                    <circle cx="52" cy="10" r="0.9" />
+                    <circle cx="51" cy="15" r="0.9" />
+                </g>
+                <g class="arm arm-left">
+                    <rect x="18" y="11" width="9" height="26" rx="4" fill="#c4182a" />
+                    <circle cx="22.5" cy="39" r="5" fill="#e8c4a8" />
+                </g>
+                <g class="arm arm-right">
+                    <rect x="63" y="11" width="9" height="26" rx="4" fill="#c4182a" />
+                    <circle cx="67.5" cy="39" r="5" fill="#e8c4a8" />
                 </g>
             </svg>
+            <img src="images/friend-head.png" class="friend-head" alt="">
+            <img src="images/dizzy-stars.svg" class="friend-stars" alt="">
         </div>
 
         <p class="game-over-message" hidden>Derramou o café! Aperte qualquer tecla ou toque para recomeçar.</p>
