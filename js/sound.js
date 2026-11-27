@@ -7,8 +7,25 @@ const EDGE_PADDING_SECONDS = 0.03;
 const FADE_SECONDS = 0.01;
 const TARGET_PEAK = 0.9;
 
+const MUTED_KEY = 'pula-giu-giu:muted';
+
 const audioContext = new AudioContext();
+const masterGain = audioContext.createGain();
 const soundBuffers = {};
+
+const isMuted = () => localStorage.getItem(MUTED_KEY) === 'true';
+
+const applyMute = () => {
+    masterGain.gain.value = isMuted() ? 0 : 1;
+};
+
+const setMuted = (muted) => {
+    localStorage.setItem(MUTED_KEY, String(muted));
+    applyMute();
+};
+
+masterGain.connect(audioContext.destination);
+applyMute();
 
 const findPeak = (samples) => {
     let peak = 0;
@@ -98,7 +115,7 @@ const playSound = (name) => {
 
     const source = audioContext.createBufferSource();
     source.buffer = buffer;
-    source.connect(audioContext.destination);
+    source.connect(masterGain);
     source.start();
 };
 
