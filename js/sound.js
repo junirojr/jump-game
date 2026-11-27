@@ -9,7 +9,13 @@ const TARGET_PEAK = 0.9;
 
 const MUTED_KEY = 'pula-giu-giu:muted';
 
-const audioContext = new AudioContext();
+// iOS: play through the media channel so the silent switch does not mute the game.
+if (navigator.audioSession) {
+    navigator.audioSession.type = 'playback';
+}
+
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+const audioContext = new AudioContextClass();
 const masterGain = audioContext.createGain();
 const soundBuffers = {};
 
@@ -97,13 +103,22 @@ const loadSound = async (name, url, silenceThresholdRatio = SILENCE_THRESHOLD_RA
     }
 };
 
-// Browsers only start audio after a user gesture; call this from input handlers.
+const playSilentTick = () => {
+    const source = audioContext.createBufferSource();
+    source.buffer = audioContext.createBuffer(1, 1, audioContext.sampleRate);
+    source.connect(audioContext.destination);
+    source.start();
+};
+
+// Browsers only start audio after a user gesture. iOS can also leave the
+// context "interrupted", and older iOS needs a sound started inside the gesture.
 const unlockAudio = () => {
-    if (audioContext.state !== 'suspended') {
+    if (audioContext.state === 'running') {
         return;
     }
 
     audioContext.resume();
+    playSilentTick();
 };
 
 const playSound = (name) => {
@@ -124,7 +139,13 @@ const playRandomSound = (names) => {
     playSound(names[index]);
 };
 
+// WAV instead of the original Ogg Opus: Safari on iOS cannot always decode Ogg.
 // The drop note has low background noise before the hit; trim it harder.
-loadSound('drop', 'audio/drop.ogg', DROP_SILENCE_THRESHOLD_RATIO);
-loadSound('defeat-1', 'audio/defeat-1.ogg');
-loadSound('defeat-2', 'audio/defeat-2.ogg');
+loadSound('drop', 'audio/drop.wav', DROP_SILENCE_THRESHOLD_RATIO);
+loadSound('defeat-1', 'audio/defeat-1.wav');
+loadSound('defeat-2', 'audio/defeat-2.wav');
+
+// Any tap, click or key press unlocks audio, even outside the game buttons.
+['touchend', 'click', 'keydown'].forEach((eventName) => {
+    document.addEventListener(eventName, unlockAudio);
+});
