@@ -102,7 +102,7 @@ body {
 /* Jump: whole body spins in the air, legs tucked */
 .jump {
     transform-origin: center;
-    animation: jump 500ms ease-out;
+    animation: jump 800ms ease-out;
 }
 
 .jump .friend-head,

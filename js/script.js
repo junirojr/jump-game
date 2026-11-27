@@ -4,7 +4,6 @@ const clouds = document.querySelector('.clouds');
 const scoreValue = document.querySelector('.score-value');
 const gameOverMessage = document.querySelector('.game-over-message');
 
-const JUMP_DURATION_MS = 500;
 const HIT_ZONE_LEFT_PX = 0;
 const HIT_ZONE_RIGHT_PX = 95;
 const SAFE_JUMP_HEIGHT_PX = 55;
@@ -18,9 +17,15 @@ const jump = () => {
     }
 
     friend.classList.add('jump');
-    setTimeout(() => {
-        friend.classList.remove('jump');
-    }, JUMP_DURATION_MS);
+};
+
+// The jump duration lives only in the CSS; drop the class when it ends.
+const finishJump = (event) => {
+    if (event.animationName !== 'jump') {
+        return;
+    }
+
+    friend.classList.remove('jump');
 };
 
 const handleInput = () => {
@@ -78,6 +83,7 @@ const loop = setInterval(() => {
     }
 }, 10);
 
+friend.addEventListener('animationend', finishJump);
 coffee.addEventListener('animationiteration', countJumpedCoffee);
 document.addEventListener('keydown', handleInput);
 document.addEventListener('pointerdown', handleInput);
