@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3e9dc;
+}
+
+.game-board {
+    width: 100%;
+    height: 500px;
+    border-bottom: 15px solid #6b3e26;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#ffd8a8, #fff4e6);
+    touch-action: manipulation;
+}
+
+.score {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #4a2c1a;
+    z-index: 2;
+}
+
+.coffee {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    animation: coffee-animation 1.5s infinite linear;
+}
+
+.coffee.is-spilled {
+    z-index: 1;
+    transform: rotate(75deg);
+    transform-origin: bottom right;
+    transition: transform 300ms ease-in;
+}
+
+.friend {
+    width: 90px;
+    height: 160px;
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+}
+
+.friend-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 90px;
+    transform-origin: bottom center;
+    animation: run-bob 400ms infinite ease-in-out;
+}
+
+.friend-legs {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 90px;
+    height: 44px;
+}
+
+.leg {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: leg-swing 400ms infinite ease-in-out;
+}
+
+.leg-front {
+    animation-delay: -200ms;
+}
+
+.friend-stars {
+    position: absolute;
+    top: -22px;
+    left: 0;
+    width: 90px;
+    opacity: 0;
+}
+
+/* Jump: whole body spins in the air, legs tucked */
+.jump {
+    transform-origin: center;
+    animation: jump 500ms ease-out;
+}
+
+.jump .friend-photo {
+    animation: none;
+}
+
+.jump .leg {
+    animation: none;
+}
+
+.jump .leg-back {
+    transform: rotate(40deg);
+}
+
+.jump .leg-front {
+    transform: rotate(-35deg);
+}
+
+/* Defeat: falls face first onto the coffee, stars spin around */
+.friend.is-defeated {
+    transform-origin: bottom right;
+    animation: defeat-fall 700ms ease-in forwards;
+}
+
+.is-defeated .friend-photo,
+.is-defeated .leg {
+    animation: none;
+}
+
+.is-defeated .friend-stars {
+    opacity: 1;
+    animation: stars-twinkle 600ms infinite ease-in-out;
+}
+
+.clouds {
+    position: absolute;
+    top: 30px;
+    width: 550px;
+    animation: clouds-animation 20s infinite linear;
+}
+
+.game-over-message {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #c8102e;
+}
+
+.hint {
+    text-align: center;
+    padding: 12px;
+    color: #4a2c1a;
+}
+
+@keyframes clouds-animation {
+    from {
+        right: -550px;
+    }
+
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes coffee-animation {
+    from {
+        right: -60px;
+    }
+
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes run-bob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+@keyframes leg-swing {
+    0%,
+    100% {
+        transform: rotate(30deg);
+    }
+
+    50% {
+        transform: rotate(-30deg);
+    }
+}
+
+@keyframes defeat-fall {
+    25% {
+        transform: rotate(-12deg);
+    }
+
+    100% {
+        bottom: 0;
+        transform: rotate(80deg);
+    }
+}
+
+@keyframes stars-twinkle {
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.2) rotate(8deg);
+    }
+}
+
+@keyframes jump {
+    0% {
+        bottom: 0;
+        transform: rotate(0deg);
+    }
+
+    40% {
+        bottom: 150px;
+    }
+
+    60% {
+        bottom: 150px;
+    }
+
+    100% {
+        bottom: 0;
+        transform: rotate(-360deg);
+    }
+}

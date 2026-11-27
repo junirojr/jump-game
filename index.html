@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js" defer></script>
+    <title>Pulando Cafés</title>
+</head>
+
+<body>
+    <main class="game-board">
+        <p class="score">Cafés pulados: <span class="score-value">0</span></p>
+
+        <img src="images/clouds.svg" class="clouds" alt="">
+        <img src="images/coffee.svg" class="coffee" alt="Copo de café">
+        <div class="friend" role="img" aria-label="Amigo correndo">
+            <img src="images/dizzy-stars.svg" class="friend-stars" alt="">
+            <img src="images/friend-cutout.png" class="friend-photo" alt="">
+            <svg class="friend-legs" viewBox="0 0 90 44" aria-hidden="true">
+                <g class="leg leg-back">
+                    <rect x="32" y="0" width="12" height="34" rx="5" fill="#1c1c1c" />
+                    <ellipse cx="41" cy="37" rx="10" ry="5" fill="#000" />
+                </g>
+                <g class="leg leg-front">
+                    <rect x="46" y="0" width="12" height="34" rx="5" fill="#2b2b2b" />
+                    <ellipse cx="55" cy="37" rx="10" ry="5" fill="#111" />
+                </g>
+            </svg>
+        </div>
+
+        <p class="game-over-message" hidden>Derramou o café! Aperte qualquer tecla ou toque para recomeçar.</p>
+    </main>
+
+    <p class="hint">Aperte qualquer tecla ou toque na tela para pular.</p>
+</body>
+
+</html>
